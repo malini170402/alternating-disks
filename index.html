@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Alternating Disks - Individual Cases</title>
+
+<style>
+body{
+    background:#2b2b2b;
+    color:white;
+    font-family:Consolas;
+    padding:20px;
+}
+
+h2{text-align:center;}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* BOX */
+.box{
+    background:#1e1e1e;
+    padding:15px;
+    border-radius:10px;
+}
+
+.heading{
+    color:#00d4ff;
+    font-weight:bold;
+    font-size:18px;
+}
+
+input,button{
+    padding:6px;
+    margin:5px;
+}
+
+button{
+    background:#00b894;
+    border:none;
+    color:white;
+}
+
+.output{
+    margin-top:10px;
+    white-space:pre-line;
+    max-height:250px;
+    overflow:auto;
+}
+
+.green{color:#00ff88;}
+</style>
+</head>
+
+<body>
+
+<h2>Alternating Disks Puzzle</h2>
+
+<div class="grid">
+
+<!-- NORMAL -->
+<div class="box">
+<div class="heading">Normal Case</div>
+n: <input id="n1" value="6"><br>
+input: <input id="i1" placeholder="101010"><br>
+<button onclick="runCase('n1','i1','o1')">Run</button>
+<div class="output" id="o1"></div>
+</div>
+
+<!-- SORTED -->
+<div class="box">
+<div class="heading">Already Sorted Case</div>
+n: <input id="n2" value="6"><br>
+input: <input id="i2" placeholder="000111"><br>
+<button onclick="runCase('n2','i2','o2')">Run</button>
+<div class="output" id="o2"></div>
+</div>
+
+<!-- REVERSE -->
+<div class="box">
+<div class="heading">Reverse Arrangement</div>
+n: <input id="n3" value="6"><br>
+input: <input id="i3" placeholder="111000"><br>
+<button onclick="runCase('n3','i3','o3')">Run</button>
+<div class="output" id="o3"></div>
+</div>
+
+<!-- RANDOM -->
+<div class="box">
+<div class="heading">Random Arrangement</div>
+n: <input id="n4" value="6"><br>
+input: <input id="i4" placeholder="101011"><br>
+<button onclick="runCase('n4','i4','o4')">Run</button>
+<div class="output" id="o4"></div>
+</div>
+
+</div>
+
+<script>
+
+function runCase(nId, iId, outId){
+
+let n=document.getElementById(nId).value;
+let arr=document.getElementById(iId).value.trim().split("").map(Number);
+
+let out="";
+
+out+="No. of disks: <span class='green'>"+n+"</span>\n";
+out+="Input: <span class='green'>"+arr.join("")+"</span>\n\n";
+
+out+="Initial: "+arr.join("")+"\n\nSteps:\n\n";
+
+let moves=0;
+
+// brute force
+for(let i=0;i<arr.length;i++){
+    for(let j=0;j<arr.length-1;j++){
+
+        if(arr[j]==1 && arr[j+1]==0){
+
+            out+="Step "+(moves+1)+": Swap "+j+" & "+(j+1)+"\n";
+
+            [arr[j],arr[j+1]]=[arr[j+1],arr[j]];
+
+            out+="   "+arr.join("")+"\n\n";
+
+            moves++;
+        }
+    }
+}
+
+out+="Final: "+arr.join("")+"\nMoves: "+moves;
+
+document.getElementById(outId).innerHTML=out;
+
+}
+
+</script>
+
+</body>
+</html>
